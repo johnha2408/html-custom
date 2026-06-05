@@ -162,7 +162,7 @@ function isButton(el){
 function scan(){
   items=[];let id=0;
   // text nodes (heading, p, span, li) — KHÔNG gồm a/button (xử lý riêng)
-  doc.body.querySelectorAll('h1,h2,h3,h4,h5,h6,p,span,li').forEach(el=>{
+  doc.body.querySelectorAll('h1,h2,h3,h4,h5,h6,p,span,li,b,strong,em,small,label,figcaption,blockquote,div').forEach(el=>{
     const onlyText=el.children.length===0 && el.textContent.trim().length>0;
     if(onlyText){
       el.setAttribute('data-eid',id);const tag=el.tagName.toLowerCase();
