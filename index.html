@@ -196,9 +196,9 @@ function scan(){
     el.setAttribute('data-eid',id);
     items.push({id,type:'video',tag:'iframe',el,kind:'vsrc',grp:groupNameOf(el)});id++;
   });
-  doc.body.querySelectorAll('[data-video],[data-vimeo]').forEach(el=>{
+  doc.body.querySelectorAll('[data-video],[data-vimeo],[data-youtube]').forEach(el=>{
     el.setAttribute('data-eid',id);
-    var attr = el.hasAttribute('data-vimeo') ? 'data-vimeo' : 'data-video';
+    var attr = el.hasAttribute('data-youtube') ? 'data-youtube' : (el.hasAttribute('data-vimeo') ? 'data-vimeo' : 'data-video');
     items.push({id,type:'video',tag:el.tagName.toLowerCase(),el,kind:'dvideo',attr:attr,grp:groupNameOf(el)});id++;
   });
 }
@@ -323,7 +323,10 @@ function fieldFor(item){
     const attr=item.attr||'data-video';
     const v=item.el.getAttribute(attr)||'';
     const label=item.el.textContent.trim().slice(0,18);
-    const hint = attr==='data-vimeo' ? 'Chỉ nhập SỐ ID Vimeo (vd 1139749419)' : 'Vimeo: player.vimeo.com/video/ID · YT: youtube.com/embed/ID';
+    var hint;
+    if(attr==='data-youtube') hint='Chỉ nhập ID YouTube (vd U8RQvcydqNA). Nhớ sửa cả URL ảnh thumbnail bên mục Ảnh.';
+    else if(attr==='data-vimeo') hint='Chỉ nhập SỐ ID Vimeo (vd 1139749419)';
+    else hint='Vimeo: player.vimeo.com/video/ID · YT: youtube.com/embed/ID';
     f.innerHTML='<div class="lab"><span class="tag video">video</span> '+(label?'「'+label+'」':attr)+'</div>'+
       '<input type="text" data-r value="'+escA(v)+'"><div class="sub">'+hint+'</div>';
     bind(f,'[data-r]',val=>{item.el.setAttribute(attr,val);});
